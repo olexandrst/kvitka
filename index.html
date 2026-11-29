@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабінет студента · Університет «Квітка»</title>
+  <meta name="description" content="Електронний кабінет студента вигаданого Університету «Квітка»: розклад, оцінки, завдання, календар, бібліотека, харчування, щоденник.">
+  <meta name="theme-color" content="#5b4ee6">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('kvitka-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/home">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>
+          <strong>Квітка</strong>
+          <small>Кабінет студента</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Розділи"></nav>
+      <div class="sidebar-foot">
+        <div class="mini-timer" id="miniTimer" hidden></div>
+        <p class="motto">«Знання, що розквітають»</p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuBtn" aria-label="Меню"></button>
+        <div class="page-title">
+          <h1 id="pageTitle">Головна</h1>
+          <span id="pageSub"></span>
+        </div>
+        <div class="search" id="search">
+          <span class="search-ico"></span>
+          <input type="search" id="searchInput" placeholder="Пошук: книги, завдання, предмети…" autocomplete="off" aria-label="Пошук">
+          <div class="search-results" id="searchResults" hidden></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Змінити тему"></button>
+          <div class="bell-wrap">
+            <button class="icon-btn" id="bellBtn" aria-label="Сповіщення"></button>
+            <span class="bell-badge" id="bellBadge" hidden></span>
+            <div class="dropdown" id="notifs" hidden></div>
+          </div>
+          <a class="avatar-btn" href="#/profile" aria-label="Профіль" id="avatarBtn">ОВ</a>
+        </div>
+      </header>
+      <main id="main" class="main"></main>
+      <footer class="footer">
+        © Університет «Квітка» — вигаданий заклад для демонстрації. Усі імена, оцінки та події вигадані.
+      </footer>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/schedule.js"></script>
+  <script src="js/views/grades.js"></script>
+  <script src="js/views/tasks.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/library.js"></script>
+  <script src="js/views/food.js"></script>
+  <script src="js/views/diary.js"></script>
+  <script src="js/views/focus.js"></script>
+  <script src="js/views/news.js"></script>
+  <script src="js/views/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
