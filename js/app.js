@@ -142,7 +142,7 @@
     if (e.key === 'Escape') { sRes.hidden = true; sInput.blur(); }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); sInput.focus(); }
+    if (e.key === '/' && (!K.isAuthed || K.isAuthed()) && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); sInput.focus(); }
   });
 
   /* ---------- Глобальний «пульс»: таймер фокусу та замовлення ---------- */

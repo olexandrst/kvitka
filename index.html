@@ -17,10 +17,52 @@
         var t = localStorage.getItem('kvitka-theme');
         if (t) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
+      try {
+        if (localStorage.getItem('kvitka-session') || sessionStorage.getItem('kvitka-session')) document.documentElement.classList.add('authed');
+      } catch (e) {}
     })();
   </script>
 </head>
 <body>
+  <section class="login" id="login" aria-label="Вхід до кабінету">
+    <div class="login-art" aria-hidden="true">
+      <div class="login-flower">
+        <span class="petal" style="--r:0deg"></span><span class="petal" style="--r:72deg"></span><span class="petal" style="--r:144deg"></span><span class="petal" style="--r:216deg"></span><span class="petal" style="--r:288deg"></span><span class="petal-core"></span>
+      </div>
+      <h2>Університет «Квітка»</h2>
+      <p>Знання, що розквітають</p>
+      <ul>
+        <li>📅 Розклад, оцінки й дедлайни в одному місці</li>
+        <li>📚 Бібліотека, харчування та щоденник</li>
+        <li>🍅 Фокус-таймер для підготовки до сесії</li>
+      </ul>
+    </div>
+    <div class="login-panel">
+      <form class="login-card" id="loginForm" novalidate>
+        <img src="assets/logo.svg" alt="" width="52" height="52">
+        <h1>Вхід до кабінету студента</h1>
+        <p class="muted">Увійдіть, щоб побачити розклад, оцінки та завдання.</p>
+        <label class="field"><span>Логін</span>
+          <input name="login" id="loginUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="student" required>
+        </label>
+        <label class="field"><span>Пароль</span>
+          <span class="pw-wrap">
+            <input name="password" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Показати пароль">👁</button>
+          </span>
+        </label>
+        <div class="login-row">
+          <label class="remember"><input type="checkbox" id="loginRemember" checked> Запам'ятати мене</label>
+          <button type="button" class="link" id="forgotBtn">Забули пароль?</button>
+        </div>
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <button class="btn btn-primary block" type="submit">Увійти</button>
+        <div class="login-hint">🔑 Демо-доступ: логін <code>student</code>, пароль — будь-який</div>
+      </form>
+      <p class="login-foot">© Університет «Квітка» — вигаданий заклад для демонстрації</p>
+    </div>
+  </section>
+
   <div class="app">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/home">
@@ -33,6 +75,7 @@
       <nav class="nav" id="nav" aria-label="Розділи"></nav>
       <div class="sidebar-foot">
         <div class="mini-timer" id="miniTimer" hidden></div>
+        <button class="logout-btn" id="logoutBtn" type="button"></button>
         <p class="motto">«Знання, що розквітають»</p>
       </div>
     </aside>
@@ -82,5 +125,6 @@
   <script src="js/views/news.js"></script>
   <script src="js/views/profile.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>

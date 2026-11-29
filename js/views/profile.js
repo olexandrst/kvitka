@@ -102,6 +102,8 @@
                 <div class="seg sm"><button class="seg-btn" data-theme-set="light">☀️ Світла</button><button class="seg-btn" data-theme-set="dark">🌙 Темна</button></div></div>
               <div class="set-row"><span><strong>Демо-дані</strong><small>Повернути всі завдання, замовлення, записи до початкового стану</small></span>
                 <button class="btn btn-danger-ghost" data-reset>${K.icon('reset', 16)} Скинути</button></div>
+              <div class="set-row"><span><strong>Обліковий запис</strong><small>Увійшли як <code>student</code></small></span>
+                <button class="btn btn-ghost" data-logout>${K.icon('logout', 16)} Вийти</button></div>
               <div class="set-row"><span><strong>Про кабінет</strong><small>Дані зберігаються лише у вашому браузері (localStorage). Університет і студент вигадані.</small></span></div>
             </div>
           </section>
@@ -112,6 +114,7 @@
       el.addEventListener('click', (e) => {
         const th = e.target.closest('[data-theme-set]');
         if (th) { K.setTheme(th.dataset.themeSet); return K.rerender(); }
+        if (e.target.closest('[data-logout]')) return K.logout();
         if (e.target.closest('[data-reset]') && confirm('Скинути всі демо-дані до початкових?')) { K.resetState(); K.toast('Дані скинуто ↺'); K.rerender(); }
       });
     },
